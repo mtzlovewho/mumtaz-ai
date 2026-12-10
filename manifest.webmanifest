@@ -1,0 +1,10 @@
+{
+  "name": "MUMTAZ AI",
+  "short_name": "MUMTAZ",
+  "description": "Personal AI Assistant",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#050b16",
+  "theme_color": "#050b16",
+  "orientation": "portrait"
+}
