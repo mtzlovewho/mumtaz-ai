@@ -2,237 +2,241 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#050b16">
-
-<title>MUMTAZ AI</title>
-
-<link rel="manifest" href="./manifest.webmanifest">
-
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="MUMTAZ AI">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mumtaz AI</title>
 
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:-apple-system,BlinkMacSystemFont,sans-serif;
+ background:#f7f8fc;
+ color:#202124;
 }
-
-body {
-  margin: 0;
-  background: #050b16;
-  color: white;
-  font-family: Arial, sans-serif;
+.app{display:flex;height:100dvh}
+.sidebar{
+ width:260px;background:#f0f1f5;
+ padding:18px;display:flex;flex-direction:column;
 }
-
-header {
-  padding: 24px 20px;
-  display: flex;
-  justify-content: space-between;
-  border-bottom: 1px solid #17334c;
+.logo{font-size:23px;font-weight:800;margin:12px 0 25px}
+.new{
+ border:0;padding:13px;border-radius:12px;
+ background:#fff;font-size:15px;text-align:left;
 }
-
-.logo {
-  color: #00d9ff;
-  font-size: 21px;
-  font-weight: bold;
-  letter-spacing: 3px;
+.history{margin-top:25px;overflow:auto;flex:1}
+.history button{
+ width:100%;padding:12px;border:0;
+ background:transparent;text-align:left;
+ border-radius:9px;margin-bottom:5px;
 }
-
-.status {
-  color: #00ff9d;
-  font-size: 11px;
+.history button.active{background:#ddd}
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
+.header{
+ height:65px;padding:0 20px;
+ display:flex;align-items:center;
+ justify-content:space-between;
+ border-bottom:1px solid #eee;
+ background:#fff;
 }
-
-main {
-  padding: 25px 20px;
-  text-align: center;
+.header b{font-size:19px}
+.header button{
+ border:0;background:transparent;font-size:20px;
 }
-
-h1 {
-  font-size: 26px;
+.messages{
+ flex:1;overflow-y:auto;padding:25px 15px;
+ display:flex;flex-direction:column;gap:20px;
 }
-
-.subtitle {
-  color: #8297ac;
-  font-size: 13px;
+.welcome{text-align:center;margin:auto}
+.welcome h1{font-size:30px}
+.welcome p{color:#777}
+.msg{
+ max-width:750px;width:fit-content;
+ padding:14px 17px;border-radius:17px;
+ line-height:1.6;white-space:pre-wrap;
+ overflow-wrap:anywhere;
 }
-
-.core {
-  width: 190px;
-  height: 190px;
-  margin: 45px auto 30px;
-  border: 2px solid #00d9ff;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 0 30px #00d9ff66;
-  animation: pulse 3s infinite;
+.user{background:#dce9ff;align-self:flex-end}
+.ai{background:white;align-self:flex-start}
+.bottom{padding:12px 15px 20px;background:#fff}
+.inputbox{
+ max-width:800px;margin:auto;
+ display:flex;gap:10px;padding:9px;
+ background:#f2f3f7;border-radius:18px;
 }
-
-.core-inner {
-  width: 135px;
-  height: 135px;
-  border: 2px solid #008cff;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 36px;
-  color: #00d9ff;
-  box-shadow: 0 0 25px #008cff;
+.inputbox textarea{
+ flex:1;border:0;background:transparent;
+ resize:none;outline:none;font:16px sans-serif;
+ max-height:120px;padding:9px;
 }
-
-@keyframes pulse {
-  50% {
-    transform: scale(1.07);
-    box-shadow: 0 0 45px #00d9ff;
-  }
+.send{
+ width:43px;height:43px;border:0;
+ border-radius:13px;background:#202124;
+ color:white;font-size:20px;
 }
-
-#response {
-  color: #00d9ff;
-  font-size: 13px;
-  min-height: 25px;
-  margin: 20px 0;
-}
-
-.chat {
-  display: flex;
-  gap: 8px;
-}
-
-input {
-  width: 100%;
-  min-width: 0;
-  background: #101e30;
-  border: 1px solid #17476a;
-  border-radius: 12px;
-  padding: 15px;
-  color: white;
-  outline: none;
-}
-
-button {
-  background: #008cff;
-  color: white;
-  border: none;
-  border-radius: 12px;
-  padding: 12px 18px;
-  font-weight: bold;
-}
-
-.tools {
-  display: grid;
-  grid-template-columns: repeat(2,1fr);
-  gap: 12px;
-  margin-top: 35px;
-}
-
-.tool {
-  background: #0d1929;
-  border: 1px solid #18344d;
-  border-radius: 14px;
-  padding: 20px 10px;
-  color: white;
-  font-size: 14px;
-}
-
-.tool span {
-  display: block;
-  font-size: 26px;
-  margin-bottom: 10px;
-}
-
-footer {
-  text-align: center;
-  color: #52677d;
-  font-size: 11px;
-  padding: 35px 10px;
+.note{text-align:center;font-size:11px;color:#999;margin-top:10px}
+@media(max-width:600px){
+ .sidebar{display:none}
+ .header{height:58px}
+ .messages{padding:18px 12px}
+ .msg{max-width:90%}
 }
 </style>
 </head>
 
 <body>
+<div class="app">
 
-<header>
-  <div class="logo">MUMTAZ AI</div>
-  <div class="status">● SYSTEM ONLINE</div>
-</header>
+<aside class="sidebar">
+ <div class="logo">✦ Mumtaz AI</div>
+ <button class="new" onclick="newChat()">＋ Chat Baru</button>
+ <div class="history" id="history"></div>
+ <button class="new" onclick="clearAll()">🗑 Hapus Riwayat</button>
+</aside>
 
-<main>
+<main class="main">
+ <header class="header">
+  <b>✦ Mumtaz AI</b>
+  <button onclick="newChat()">＋</button>
+ </header>
 
-<h1>Welcome Back</h1>
-<div class="subtitle">YOUR PERSONAL AI ASSISTANT</div>
-
-<div class="core">
-  <div class="core-inner">AI</div>
-</div>
-
-<div id="response">MUMTAZ SYSTEM READY</div>
-
-<div class="chat">
-  <input id="message" placeholder="Ask MUMTAZ anything...">
-  <button onclick="sendMessage()">➤</button>
-</div>
-
-<div class="tools">
-
-  <div class="tool" onclick="showTool('Notes')">
-    <span>📝</span>
-    Notes
+ <section class="messages" id="messages">
+  <div class="welcome" id="welcome">
+   <h1>Halo! 👋</h1>
+   <h2>Ada yang bisa saya bantu?</h2>
+   <p>Saya Mumtaz AI, asisten pribadimu.</p>
   </div>
+ </section>
 
-  <div class="tool" onclick="showTool('Reminder')">
-    <span>⏰</span>
-    Reminder
+ <div class="bottom">
+  <div class="inputbox">
+   <textarea id="input" rows="1"
+   placeholder="Tanyakan sesuatu..."
+   onkeydown="handleKey(event)"></textarea>
+   <button class="send" onclick="sendMessage()">↑</button>
   </div>
-
-  <div class="tool" onclick="showTool('Memory')">
-    <span>🧠</span>
-    Memory
-  </div>
-
-  <div class="tool" onclick="showTool('Settings')">
-    <span>⚙️</span>
-    Settings
-  </div>
-
-</div>
-
+  <div class="note">Mumtaz AI dapat membuat kesalahan. Periksa informasi penting.</div>
+ </div>
 </main>
-
-<footer>
-  MUMTAZ AI V1.0<br>
-  PERSONAL INTELLIGENCE SYSTEM
-</footer>
+</div>
 
 <script>
-function sendMessage() {
-  const input = document.getElementById("message");
-  const response = document.getElementById("response");
+const API = "https://mumtaz-ai.sambarang945.workers.dev";
 
-  if (!input.value.trim()) return;
+let chats = JSON.parse(localStorage.getItem("mumtaz_chats") || "[]");
+let current = -1;
 
-  response.textContent = "Message received: " + input.value;
-  input.value = "";
+function save(){
+ localStorage.setItem("mumtaz_chats",JSON.stringify(chats));
 }
 
-function showTool(name) {
-  document.getElementById("response").textContent =
-    name + " module selected.";
+function render(){
+ const box=document.getElementById("messages");
+ box.innerHTML="";
+
+ if(current<0 || !chats[current]){
+  box.innerHTML=`<div class="welcome">
+  <h1>Halo! 👋</h1>
+  <h2>Ada yang bisa saya bantu?</h2>
+  <p>Saya Mumtaz AI, asisten pribadimu.</p>
+  </div>`;
+  return;
+ }
+
+ chats[current].messages.forEach(m=>{
+  const div=document.createElement("div");
+  div.className="msg "+(m.role==="user"?"user":"ai");
+  div.textContent=m.text;
+  box.appendChild(div);
+ });
+ box.scrollTop=box.scrollHeight;
 }
 
-// Register PWA service worker
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js")
-      .then(() => console.log("MUMTAZ AI installed"))
-      .catch(error => console.log(error));
+function renderHistory(){
+ const el=document.getElementById("history");
+ el.innerHTML="";
+ chats.forEach((c,i)=>{
+  const b=document.createElement("button");
+  b.textContent="💬 "+c.title;
+  b.className=i===current?"active":"";
+  b.onclick=()=>{current=i;render();renderHistory()};
+  el.appendChild(b);
+ });
+}
+
+function newChat(){
+ current=-1;
+ render();
+ renderHistory();
+ document.getElementById("input").focus();
+}
+
+function clearAll(){
+ if(!confirm("Hapus semua riwayat chat?"))return;
+ chats=[];
+ current=-1;
+ save();
+ render();
+ renderHistory();
+}
+
+function addMessage(role,text){
+ chats[current].messages.push({role,text});
+ save();
+ render();
+ renderHistory();
+}
+
+async function sendMessage(){
+ const input=document.getElementById("input");
+ const message=input.value.trim();
+ if(!message)return;
+
+ if(current<0){
+  chats.push({
+   title:message.slice(0,30),
+   messages:[]
   });
-}
-</script>
+  current=chats.length-1;
+ }
 
+ input.value="";
+ addMessage("user",message);
+ addMessage("assistant","Sedang berpikir...");
+
+ try{
+  const response=await fetch(API,{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({message})
+  });
+
+  const data=await response.json();
+
+  if(!response.ok)throw new Error(data.error || "Request gagal");
+
+  const answer=data.candidates?.[0]?.content?.parts
+    ?.map(p=>p.text||"").join("\n");
+
+  if(!answer)throw new Error("Gemini tidak memberikan jawaban.");
+
+  chats[current].messages.pop();
+  addMessage("assistant",answer);
+
+ }catch(error){
+  chats[current].messages.pop();
+  addMessage("assistant","Maaf, terjadi kesalahan: "+error.message);
+ }
+}
+
+function handleKey(e){
+ if(e.key==="Enter"&&!e.shiftKey){
+  e.preventDefault();
+  sendMessage();
+ }
+}
+
+render();
+renderHistory();
+</script>
 </body>
 </html>
