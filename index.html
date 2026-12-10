@@ -2,241 +2,659 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mumtaz AI</title>
 
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;
- font-family:-apple-system,BlinkMacSystemFont,sans-serif;
- background:#f7f8fc;
- color:#202124;
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
-.app{display:flex;height:100dvh}
-.sidebar{
- width:260px;background:#f0f1f5;
- padding:18px;display:flex;flex-direction:column;
+
+:root {
+  --bg: #f7f8fc;
+  --card: #ffffff;
+  --text: #202124;
+  --muted: #888;
+  --accent: #4285f4;
+  --border: #e8e8ed;
 }
-.logo{font-size:23px;font-weight:800;margin:12px 0 25px}
-.new{
- border:0;padding:13px;border-radius:12px;
- background:#fff;font-size:15px;text-align:left;
+
+body.dark {
+  --bg: #17181c;
+  --card: #222329;
+  --text: #f5f5f5;
+  --muted: #aaa;
+  --border: #373840;
 }
-.history{margin-top:25px;overflow:auto;flex:1}
-.history button{
- width:100%;padding:12px;border:0;
- background:transparent;text-align:left;
- border-radius:9px;margin-bottom:5px;
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+  height: 100dvh;
+  overflow: hidden;
 }
-.history button.active{background:#ddd}
-.main{flex:1;display:flex;flex-direction:column;min-width:0}
-.header{
- height:65px;padding:0 20px;
- display:flex;align-items:center;
- justify-content:space-between;
- border-bottom:1px solid #eee;
- background:#fff;
+
+.app {
+  display: flex;
+  height: 100dvh;
 }
-.header b{font-size:19px}
-.header button{
- border:0;background:transparent;font-size:20px;
+
+/* SIDEBAR */
+
+.sidebar {
+  width: 270px;
+  background: var(--card);
+  border-right: 1px solid var(--border);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
 }
-.messages{
- flex:1;overflow-y:auto;padding:25px 15px;
- display:flex;flex-direction:column;gap:20px;
+
+.logo {
+  font-size: 23px;
+  font-weight: bold;
+  margin-bottom: 25px;
 }
-.welcome{text-align:center;margin:auto}
-.welcome h1{font-size:30px}
-.welcome p{color:#777}
-.msg{
- max-width:750px;width:fit-content;
- padding:14px 17px;border-radius:17px;
- line-height:1.6;white-space:pre-wrap;
- overflow-wrap:anywhere;
+
+.new-chat {
+  padding: 13px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 15px;
 }
-.user{background:#dce9ff;align-self:flex-end}
-.ai{background:white;align-self:flex-start}
-.bottom{padding:12px 15px 20px;background:#fff}
-.inputbox{
- max-width:800px;margin:auto;
- display:flex;gap:10px;padding:9px;
- background:#f2f3f7;border-radius:18px;
+
+.history-title {
+  margin: 25px 0 12px;
+  color: var(--muted);
+  font-size: 13px;
 }
-.inputbox textarea{
- flex:1;border:0;background:transparent;
- resize:none;outline:none;font:16px sans-serif;
- max-height:120px;padding:9px;
+
+.history {
+  overflow-y: auto;
+  flex: 1;
 }
-.send{
- width:43px;height:43px;border:0;
- border-radius:13px;background:#202124;
- color:white;font-size:20px;
+
+.history-item {
+  padding: 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
 }
-.note{text-align:center;font-size:11px;color:#999;margin-top:10px}
-@media(max-width:600px){
- .sidebar{display:none}
- .header{height:58px}
- .messages{padding:18px 12px}
- .msg{max-width:90%}
+
+.history-item:hover,
+.history-item.active {
+  background: var(--bg);
+}
+
+.delete {
+  border: none;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.settings {
+  border-top: 1px solid var(--border);
+  padding-top: 15px;
+}
+
+.settings button {
+  width: 100%;
+  padding: 12px;
+  background: none;
+  border: none;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+
+/* MAIN */
+
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.header {
+  height: 65px;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 22px;
+}
+
+.header-title {
+  font-weight: 600;
+  font-size: 18px;
+}
+
+.header button {
+  border: none;
+  background: none;
+  color: var(--text);
+  font-size: 21px;
+  cursor: pointer;
+}
+
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 25px 8%;
+}
+
+.welcome {
+  text-align: center;
+  margin: 100px auto 30px;
+}
+
+.welcome h1 {
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.welcome p {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.message {
+  display: flex;
+  margin-bottom: 25px;
+}
+
+.message.user {
+  justify-content: flex-end;
+}
+
+.bubble {
+  max-width: 85%;
+  padding: 14px 17px;
+  border-radius: 18px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.user .bubble {
+  background: #dce8ff;
+  color: #202124;
+  border-bottom-right-radius: 5px;
+}
+
+.assistant .bubble {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-bottom-left-radius: 5px;
+}
+
+/* INPUT */
+
+.input-area {
+  padding: 15px 7% 22px;
+  background: var(--bg);
+}
+
+.input-box {
+  display: flex;
+  align-items: flex-end;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 10px;
+  gap: 10px;
+}
+
+textarea {
+  flex: 1;
+  resize: none;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 16px;
+  padding: 12px;
+  max-height: 130px;
+}
+
+.send {
+  width: 45px;
+  height: 45px;
+  border: none;
+  background: var(--text);
+  color: var(--bg);
+  border-radius: 15px;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.send:disabled {
+  opacity: .4;
+}
+
+.footer {
+  text-align: center;
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 12px;
+}
+
+/* MOBILE */
+
+@media(max-width:700px) {
+  .sidebar {
+    position: fixed;
+    z-index: 10;
+    top: 0;
+    bottom: 0;
+    left: -290px;
+    transition: .25s;
+    box-shadow: 5px 0 20px #0001;
+  }
+
+  .sidebar.open {
+    left: 0;
+  }
+
+  .messages {
+    padding: 20px 15px;
+  }
+
+  .welcome {
+    margin-top: 110px;
+  }
+
+  .welcome h1 {
+    font-size: 27px;
+  }
+
+  .input-area {
+    padding: 12px 12px 18px;
+  }
+
+  .header {
+    padding: 0 15px;
+  }
 }
 </style>
 </head>
 
 <body>
+
 <div class="app">
 
-<aside class="sidebar">
- <div class="logo">✦ Mumtaz AI</div>
- <button class="new" onclick="newChat()">＋ Chat Baru</button>
- <div class="history" id="history"></div>
- <button class="new" onclick="clearAll()">🗑 Hapus Riwayat</button>
+<aside class="sidebar" id="sidebar">
+
+  <div class="logo">✦ Mumtaz AI</div>
+
+  <button class="new-chat" onclick="newChat()">
+    + Chat baru
+  </button>
+
+  <div class="history-title">Riwayat percakapan</div>
+
+  <div class="history" id="history"></div>
+
+  <div class="settings">
+    <button onclick="toggleTheme()">🌙 Ganti tema</button>
+    <button onclick="clearHistory()">🗑️ Hapus semua riwayat</button>
+  </div>
+
 </aside>
 
 <main class="main">
- <header class="header">
-  <b>✦ Mumtaz AI</b>
-  <button onclick="newChat()">＋</button>
- </header>
 
- <section class="messages" id="messages">
-  <div class="welcome" id="welcome">
-   <h1>Halo! 👋</h1>
-   <h2>Ada yang bisa saya bantu?</h2>
-   <p>Saya Mumtaz AI, asisten pribadimu.</p>
-  </div>
- </section>
+  <header class="header">
+    <button onclick="toggleSidebar()">☰</button>
+    <div class="header-title">Mumtaz AI</div>
+    <button onclick="newChat()">＋</button>
+  </header>
 
- <div class="bottom">
-  <div class="inputbox">
-   <textarea id="input" rows="1"
-   placeholder="Tanyakan sesuatu..."
-   onkeydown="handleKey(event)"></textarea>
-   <button class="send" onclick="sendMessage()">↑</button>
+  <section class="messages" id="messages">
+
+    <div class="welcome" id="welcome">
+      <h1>Halo! 👋</h1>
+      <p>Ada yang bisa saya bantu hari ini?</p>
+    </div>
+
+  </section>
+
+  <div class="input-area">
+
+    <div class="input-box">
+
+      <textarea
+        id="input"
+        rows="1"
+        placeholder="Tanyakan sesuatu..."
+        oninput="resizeInput(this)"
+        onkeydown="handleKey(event)"
+      ></textarea>
+
+      <button class="send" id="send" onclick="sendMessage()">
+        ↑
+      </button>
+
+    </div>
+
+    <div class="footer">
+      Mumtaz AI dapat membuat kesalahan. Periksa informasi penting.
+    </div>
+
   </div>
-  <div class="note">Mumtaz AI dapat membuat kesalahan. Periksa informasi penting.</div>
- </div>
+
 </main>
 </div>
 
 <script>
+
+/* CONFIG */
+
 const API = "https://mumtaz-ai.sambarang945.workers.dev";
 
-let chats = JSON.parse(localStorage.getItem("mumtaz_chats") || "[]");
+/* DATA */
+
+let chats = JSON.parse(
+  localStorage.getItem("mumtaz_chats") || "[]"
+);
+
 let current = -1;
 
-function save(){
- localStorage.setItem("mumtaz_chats",JSON.stringify(chats));
+function save() {
+  localStorage.setItem(
+    "mumtaz_chats",
+    JSON.stringify(chats)
+  );
 }
 
-function render(){
- const box=document.getElementById("messages");
- box.innerHTML="";
+/* SIDEBAR */
 
- if(current<0 || !chats[current]){
-  box.innerHTML=`<div class="welcome">
-  <h1>Halo! 👋</h1>
-  <h2>Ada yang bisa saya bantu?</h2>
-  <p>Saya Mumtaz AI, asisten pribadimu.</p>
-  </div>`;
-  return;
- }
-
- chats[current].messages.forEach(m=>{
-  const div=document.createElement("div");
-  div.className="msg "+(m.role==="user"?"user":"ai");
-  div.textContent=m.text;
-  box.appendChild(div);
- });
- box.scrollTop=box.scrollHeight;
+function toggleSidebar() {
+  document.getElementById("sidebar")
+    .classList.toggle("open");
 }
 
-function renderHistory(){
- const el=document.getElementById("history");
- el.innerHTML="";
- chats.forEach((c,i)=>{
-  const b=document.createElement("button");
-  b.textContent="💬 "+c.title;
-  b.className=i===current?"active":"";
-  b.onclick=()=>{current=i;render();renderHistory()};
-  el.appendChild(b);
- });
-}
+function renderHistory() {
+  const box = document.getElementById("history");
+  box.innerHTML = "";
 
-function newChat(){
- current=-1;
- render();
- renderHistory();
- document.getElementById("input").focus();
-}
+  chats.forEach((chat, index) => {
 
-function clearAll(){
- if(!confirm("Hapus semua riwayat chat?"))return;
- chats=[];
- current=-1;
- save();
- render();
- renderHistory();
-}
+    const item = document.createElement("div");
+    item.className = "history-item" +
+      (index === current ? " active" : "");
 
-function addMessage(role,text){
- chats[current].messages.push({role,text});
- save();
- render();
- renderHistory();
-}
+    const title = document.createElement("span");
+    title.textContent = chat.title;
 
-async function sendMessage(){
- const input=document.getElementById("input");
- const message=input.value.trim();
- if(!message)return;
+    const del = document.createElement("button");
+    del.className = "delete";
+    del.textContent = "×";
 
- if(current<0){
-  chats.push({
-   title:message.slice(0,30),
-   messages:[]
+    del.onclick = (e) => {
+      e.stopPropagation();
+      deleteChat(index);
+    };
+
+    item.append(title, del);
+
+    item.onclick = () => openChat(index);
+
+    box.appendChild(item);
   });
-  current=chats.length-1;
- }
+}
 
- input.value="";
- addMessage("user",message);
- addMessage("assistant","Sedang berpikir...");
+/* CHAT */
 
- try{
-  const response=await fetch(API,{
-   method:"POST",
-   headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({message})
+function newChat() {
+  current = -1;
+
+  document.getElementById("messages").innerHTML = `
+    <div class="welcome" id="welcome">
+      <h1>Halo! 👋</h1>
+      <p>Ada yang bisa saya bantu hari ini?</p>
+    </div>
+  `;
+
+  document.getElementById("input").value = "";
+
+  renderHistory();
+
+  document.getElementById("sidebar")
+    .classList.remove("open");
+}
+
+function openChat(index) {
+  current = index;
+  renderMessages();
+  renderHistory();
+
+  document.getElementById("sidebar")
+    .classList.remove("open");
+}
+
+function deleteChat(index) {
+  chats.splice(index, 1);
+
+  if (current === index) {
+    current = -1;
+    newChat();
+  } else if (current > index) {
+    current--;
+  }
+
+  save();
+  renderHistory();
+}
+
+function clearHistory() {
+  if (!confirm("Hapus semua riwayat percakapan?")) return;
+
+  chats = [];
+  current = -1;
+
+  save();
+  newChat();
+}
+
+function renderMessages() {
+  const box = document.getElementById("messages");
+  box.innerHTML = "";
+
+  if (current < 0) return;
+
+  chats[current].messages.forEach(msg => {
+    addMessage(msg.role, msg.text);
+  });
+}
+
+function addMessage(role, text) {
+  const box = document.getElementById("messages");
+
+  const welcome = document.getElementById("welcome");
+  if (welcome) welcome.remove();
+
+  const row = document.createElement("div");
+  row.className = "message " + role;
+
+  const bubble = document.createElement("div");
+  bubble.className = "bubble";
+  bubble.textContent = text;
+
+  row.appendChild(bubble);
+  box.appendChild(row);
+
+  box.scrollTop = box.scrollHeight;
+}
+
+/* SEND MESSAGE */
+
+async function sendMessage() {
+
+  const input = document.getElementById("input");
+  const button = document.getElementById("send");
+
+  const message = input.value.trim();
+
+  if (!message || button.disabled) return;
+
+  if (current < 0) {
+    chats.push({
+      title: message.slice(0, 35),
+      messages: []
+    });
+
+    current = chats.length - 1;
+  }
+
+  const chat = chats[current];
+
+  chat.messages.push({
+    role: "user",
+    text: message
   });
 
-  const data=await response.json();
+  input.value = "";
+  input.style.height = "auto";
 
-  if(!response.ok)throw new Error(data.error || "Request gagal");
+  addMessage("user", message);
+  renderHistory();
 
-  const answer=data.candidates?.[0]?.content?.parts
-    ?.map(p=>p.text||"").join("\n");
+  const loading = "Sedang berpikir...";
 
-  if(!answer)throw new Error("Gemini tidak memberikan jawaban.");
+  chat.messages.push({
+    role: "assistant",
+    text: loading
+  });
 
-  chats[current].messages.pop();
-  addMessage("assistant",answer);
+  addMessage("assistant", loading);
 
- }catch(error){
-  chats[current].messages.pop();
-  addMessage("assistant","Maaf, terjadi kesalahan: "+error.message);
- }
+  button.disabled = true;
+
+  save();
+
+  try {
+
+    const response = await fetch(API, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        message: message
+      })
+    });
+
+    const raw = await response.text();
+
+    let data;
+
+    try {
+      data = JSON.parse(raw);
+    } catch {
+      throw new Error(raw || "Respons server tidak valid.");
+    }
+
+    if (!response.ok) {
+      throw new Error(
+        data.error?.message ||
+        data.error ||
+        data.message ||
+        "HTTP " + response.status
+      );
+    }
+
+    let answer =
+      data.reply ||
+      data.response ||
+      data.text ||
+      data.candidates?.[0]?.content?.parts
+        ?.map(p => p.text || "")
+        .join("\n");
+
+    if (typeof answer !== "string" || !answer.trim()) {
+      throw new Error(
+        data.error?.message ||
+        "Gemini tidak mengirimkan jawaban. Periksa Worker."
+      );
+    }
+
+    chat.messages.pop();
+
+    chat.messages.push({
+      role: "assistant",
+      text: answer
+    });
+
+    save();
+    renderMessages();
+
+  } catch(error) {
+
+    chat.messages.pop();
+
+    chat.messages.push({
+      role: "assistant",
+      text: "Maaf, terjadi kesalahan: " +
+        (error.message || String(error))
+    });
+
+    save();
+    renderMessages();
+
+  }
+
+  button.disabled = false;
+  input.focus();
 }
 
-function handleKey(e){
- if(e.key==="Enter"&&!e.shiftKey){
-  e.preventDefault();
-  sendMessage();
- }
+/* INPUT */
+
+function handleKey(e) {
+  if (e.key === "Enter" && !e.shiftKey) {
+    e.preventDefault();
+    sendMessage();
+  }
 }
 
-render();
+function resizeInput(el) {
+  el.style.height = "auto";
+  el.style.height = Math.min(el.scrollHeight, 130) + "px";
+}
+
+/* THEME */
+
+function toggleTheme() {
+  document.body.classList.toggle("dark");
+
+  localStorage.setItem(
+    "mumtaz_dark",
+    document.body.classList.contains("dark")
+  );
+}
+
+if (localStorage.getItem("mumtaz_dark") === "true") {
+  document.body.classList.add("dark");
+}
+
+/* START */
+
 renderHistory();
+
 </script>
+
 </body>
 </html>
