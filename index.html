@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050b16">
+<title>MUMTAZ AI</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #050b16;
+  color: white;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+}
+
+header {
+  padding: 25px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #16304b;
+}
+
+.logo {
+  color: #00d9ff;
+  font-size: 22px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+.status {
+  color: #00ff9d;
+  font-size: 12px;
+}
+
+main {
+  padding: 25px 20px;
+  text-align: center;
+}
+
+h1 {
+  font-size: 25px;
+  margin-bottom: 5px;
+}
+
+.subtitle {
+  color: #8196ac;
+  font-size: 13px;
+}
+
+.core {
+  width: 190px;
+  height: 190px;
+  margin: 55px auto 30px;
+  border: 2px solid #00d9ff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 25px #00d9ff66,
+              inset 0 0 30px #00d9ff33;
+  animation: pulse 3s infinite;
+}
+
+.core-inner {
+  width: 135px;
+  height: 135px;
+  border: 2px solid #008cff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 35px;
+  color: #00d9ff;
+  box-shadow: 0 0 25px #008cff;
+}
+
+@keyframes pulse {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+#response {
+  color: #00d9ff;
+  font-size: 14px;
+  min-height: 25px;
+  margin: 20px 0;
+}
+
+.chat {
+  display: flex;
+  gap: 8px;
+  margin-top: 25px;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  background: #101e30;
+  border: 1px solid #17476a;
+  border-radius: 12px;
+  padding: 15px;
+  color: white;
+  outline: none;
+}
+
+button {
+  background: #008cff;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 17px;
+  font-weight: bold;
+}
+
+.tools {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 12px;
+  margin-top: 35px;
+}
+
+.tool {
+  background: #0d1929;
+  border: 1px solid #18344d;
+  border-radius: 14px;
+  padding: 20px 10px;
+  color: white;
+  font-size: 14px;
+}
+
+.tool span {
+  display: block;
+  font-size: 25px;
+  margin-bottom: 10px;
+}
+
+footer {
+  text-align: center;
+  color: #52677d;
+  font-size: 11px;
+  padding: 35px 10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">MUMTAZ AI</div>
+  <div class="status">● SYSTEM ONLINE</div>
+</header>
+
+<main>
+
+<h1>Welcome Back</h1>
+<div class="subtitle">Your Personal AI Assistant</div>
+
+<div class="core">
+  <div class="core-inner">AI</div>
+</div>
+
+<div id="response">MUMTAZ AI SYSTEM READY</div>
+
+<div class="chat">
+  <input id="message"
+  placeholder="Ask me anything...">
+  <button onclick="sendMessage()">➤</button>
+</div>
+
+<div class="tools">
+
+  <div class="tool" onclick="showTool('Notes')">
+    <span>📝</span>
+    Notes
+  </div>
+
+  <div class="tool" onclick="showTool('Reminder')">
+    <span>⏰</span>
+    Reminder
+  </div>
+
+  <div class="tool" onclick="showTool('Memory')">
+    <span>🧠</span>
+    Memory
+  </div>
+
+  <div class="tool" onclick="showTool('Settings')">
+    <span>⚙️</span>
+    Settings
+  </div>
+
+</div>
+
+</main>
+
+<footer>
+  MUMTAZ AI V1.0<br>
+  PERSONAL INTELLIGENCE SYSTEM
+</footer>
+
+<script>
+function sendMessage() {
+  const input = document.getElementById("message");
+  const response = document.getElementById("response");
+
+  if (!input.value.trim()) return;
+
+  response.textContent =
+    "Pesan diterima: " + input.value;
+
+  input.value = "";
+}
+
+function showTool(name) {
+  document.getElementById("response").textContent =
+    name + " module selected.";
+}
+</script>
+
+</body>
+</html>
